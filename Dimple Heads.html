@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dimple Heads</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F2F7;--surf:#fff;--ink:#1C1C1E;--mute:#8E8E93;--line:rgba(60,60,67,.16);--acc:#007AFF;--ong:#fff;--ok:#248A3D;--okbg:#E4F5E8;--red:#D70015;--redbg:#FFE9EA;--wbg:#FFF6DB;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);--glass:rgba(242,242,247,.78);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surf:#1C1C1E;--ink:#F2F2F7;--mute:#98989F;--line:rgba(235,235,245,.16);--acc:#0A84FF;--ok:#32D74B;--okbg:#10301A;--red:#FF6961;--redbg:#3A1618;--wbg:#3A3010;--shadow:none;--glass:rgba(0,0,0,.72)}}
+:root[data-theme="dark"]{--bg:#000;--surf:#1C1C1E;--ink:#F2F2F7;--mute:#98989F;--line:rgba(235,235,245,.16);--acc:#0A84FF;--ok:#32D74B;--okbg:#10301A;--red:#FF6961;--redbg:#3A1618;--wbg:#3A3010;--shadow:none;--glass:rgba(0,0,0,.72)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:30}
+h1,h2,h3,.logo,.price{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;margin-right:auto;letter-spacing:-.01em}
+.ball{width:24px;height:24px;border-radius:50%;background:#fff radial-gradient(circle,#c7c7cc 1.2px,transparent 1.7px) 0 0/6px 6px;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 1px 3px rgba(0,0,0,.2)}
+nav{display:flex;gap:2px;background:rgba(118,118,128,.14);padding:2px;border-radius:10px}
+nav button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:500;font-size:14px;color:var(--ink)}
+nav button[aria-current=page]{background:var(--surf);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.band{padding:22px 20px 6px}
+main{max-width:980px;margin:0 auto}
+.band h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.03em;max-width:12em}
+.band p{color:var(--mute);margin:8px 0 16px;max-width:34em;font-size:17px}
+.ctl{display:grid;gap:0;background:var(--surf);border-radius:14px;overflow:hidden}
+.ctl label{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:16px}
+.ctl label+label{border-top:.5px solid var(--line)}
+.ctl label b{margin-left:auto;color:var(--mute);font-weight:500}
+.ctl input[type=range]{flex:1;min-width:80px}
+input[type=range],input[type=checkbox]{accent-color:var(--acc)}
+.ctl label:last-child{justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 4px;scrollbar-width:none}
+.chip{flex:none;border:0;background:var(--surf);padding:8px 16px;border-radius:99px;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:16px 20px 32px}
+.card{background:var(--surf);border:0;border-radius:20px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s}
+.card:active{transform:scale(.98)}
+.ph{aspect-ratio:4/3;background:var(--bg);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cb{padding:14px 16px 16px;display:grid;gap:3px}
+.price{font-weight:700;font-size:22px;letter-spacing:-.02em}
+.meta{color:var(--mute);font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.tag.v{background:var(--okbg);color:var(--ok)}
+.tag.w{background:var(--redbg);color:var(--red)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.empty{padding:48px 20px;text-align:center;color:var(--mute);grid-column:1/-1}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:4px auto 10px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:14px 0 2px}
+.x{float:right;border:0;background:rgba(118,118,128,.18);border-radius:99px;padding:5px 14px;font-weight:500;font-size:15px;color:var(--acc)}
+.sheet .ph{border-radius:16px;clear:both}
+.note{background:var(--wbg);padding:12px 14px;border-radius:12px;margin:12px 0;font-size:14px}
+.note.r{background:var(--redbg)}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:600;padding:14px 18px;border-radius:14px;font-size:17px}
+.btn.o{background:rgba(118,118,128,.14);color:var(--acc)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.acts{display:flex;gap:10px;margin-top:14px}
+.acts .btn{flex:1}
+form{padding:20px;display:grid;gap:16px;max-width:620px}
+form h2{font-size:32px;font-weight:800;letter-spacing:-.03em}
+form label{display:grid;gap:6px;font-weight:500;font-size:14px;color:var(--mute)}
+form input,form select{padding:12px 14px;border:0;border-radius:12px;background:var(--surf);font-size:17px;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{aspect-ratio:1;border:0;border-radius:16px;background:var(--surf);display:grid;place-items:center;text-align:center;font-size:13px;font-weight:500;color:var(--acc);padding:6px;overflow:hidden;position:relative;cursor:pointer}
+.slot.ok{box-shadow:inset 0 0 0 3px var(--ok)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.msgs{display:grid;gap:8px;margin:12px 0;max-height:240px;overflow:auto}
+.m{background:var(--surf);padding:9px 14px;border-radius:18px 18px 18px 4px;max-width:85%}
+.m.me{background:var(--acc);color:#fff;border-radius:18px 18px 4px 18px;justify-self:end}
+.send{display:flex;gap:8px}.send input{flex:1;padding:12px 16px;border:0;border-radius:99px;background:var(--surf);font-size:17px}
+.send .btn{border-radius:99px;padding:12px 18px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(40,40,44,.92);color:#fff;padding:12px 18px;border-radius:99px;z-index:60;font-weight:500;font-size:15px;max-width:90%;text-align:center;backdrop-filter:blur(12px)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .3s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#tabs button{flex:1;border:0;background:none;display:grid;gap:2px;justify-items:center;font-size:11px;font-weight:500;color:var(--mute);padding:4px 0}
+#tabs button[aria-current=page]{color:var(--acc)}
+#tabs i{font-style:normal;font-size:22px;line-height:1}
+main{padding-bottom:90px}
+.ph{position:relative}
+.heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.88);color:#FF3B30;display:grid;place-items:center;font-size:19px;cursor:pointer}
+.lg{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
+.lgc{width:100%;max-width:360px;display:grid;gap:14px;text-align:center}
+.lgc h1{font-size:34px;font-weight:800;letter-spacing:-.03em}.lgc p{color:var(--mute);margin:0}
+.lgc input{padding:14px;border:0;border-radius:12px;background:var(--surf);font-size:19px;text-align:center;color:var(--ink)}
+.ball.big{width:76px;height:76px;margin:0 auto;background-size:12px 12px}
+.li{display:flex;gap:12px;align-items:center;background:var(--surf);border:0;border-radius:16px;padding:10px;margin-bottom:10px;width:100%;text-align:left}
+.li .ph{width:64px;aspect-ratio:1;border-radius:10px;flex:none}
+.li div:last-child{display:grid}
+.acts{flex-wrap:wrap}
+:root{--bg:#FAFAF8;--surf:#fff;--ink:#0E0E0E;--mute:#77756F;--line:#E4E2DC;--acc:#0E0E0E;--ong:#fff;--ok:#0E0E0E;--okbg:#EFEDE7;--red:#9A2A1F;--redbg:#F6ECE9;--wbg:#F4F1E8;--shadow:none;--glass:rgba(250,250,248,.86);--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0B;--surf:#141414;--ink:#F2F0EB;--mute:#8F8D87;--line:#262626;--acc:#F2F0EB;--ong:#0B0B0B;--ok:#F2F0EB;--okbg:#1E1E1D;--red:#E58C80;--redbg:#2A1714;--wbg:#1E1C16;--glass:rgba(11,11,11,.86)}}
+:root[data-theme="dark"]{--bg:#0B0B0B;--surf:#141414;--ink:#F2F0EB;--mute:#8F8D87;--line:#262626;--acc:#F2F0EB;--ong:#0B0B0B;--ok:#F2F0EB;--okbg:#1E1E1D;--red:#E58C80;--redbg:#2A1714;--wbg:#1E1C16;--glass:rgba(11,11,11,.86)}
+body{font-family:var(--sans);font-size:15px;letter-spacing:-.005em}
+h1,h2,h3,.logo,.price{font-family:var(--sans)}
+header{justify-content:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.logo{font:400 20px var(--serif);text-transform:uppercase;letter-spacing:.28em;margin:0;padding-left:.28em}
+.logo .ball{display:none}
+.band{padding:36px 20px 8px}
+.band h1{font:400 clamp(44px,10vw,76px)/.98 var(--serif);letter-spacing:-.02em;max-width:9em}
+.band p{font-size:15px;max-width:30em;margin:14px 0 22px}
+.ctl{background:none;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctl label{padding:14px 0;font-size:14px}
+.ctl label+label{border-top:1px solid var(--line)}
+.chips{padding:18px 20px 6px}
+.chip{background:none;border:1px solid var(--line);padding:7px 16px;font-size:13px;letter-spacing:.01em;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{gap:34px 18px;padding:20px 20px 40px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{background:none;box-shadow:none;border-radius:0;overflow:visible}
+.card:active{transform:none;opacity:.8}
+.ph{background:#F1F2F3;border-radius:3px}
+.cb{padding:14px 2px 0;gap:2px}
+.br{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.tt{font-size:15px;font-weight:500;line-height:1.3}
+.price{font-size:15px;font-weight:400;letter-spacing:0;margin-top:4px;order:3}
+.meta{font-size:12.5px;order:4}
+.row{order:5;margin-top:8px}
+.tag{border-radius:2px;border:1px solid var(--line);background:none;color:var(--mute);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;font-weight:500}
+.tag.v{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tag.w{background:none;border-color:var(--red);color:var(--red)}
+.heart{background:rgba(255,255,255,.92);color:#0E0E0E;width:32px;height:32px;font-size:17px}
+#tabs{border-top:1px solid var(--line);padding-top:8px}
+#tabs button{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+#tabs button[aria-current=page]{color:var(--ink)}
+#tabs i{font-size:19px;filter:grayscale(1)}
+.btn{background:var(--acc);color:var(--ong);border-radius:999px;font-weight:500;font-size:15px;letter-spacing:.01em;padding:15px 20px}
+.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.sheet{border-radius:18px 18px 0 0}
+.sheet h2{font:400 32px/1.1 var(--serif);letter-spacing:-.01em}
+.sheet .price{font:400 28px var(--serif);margin:6px 0 0}
+.sheet .ph{border-radius:3px}
+.x{background:none;border:1px solid var(--line);color:var(--ink);font-size:13px}
+.note{border-radius:0;border-left:2px solid var(--ink);background:var(--wbg);font-size:13px}
+.note.r{border-left-color:var(--red);background:var(--redbg)}
+form h2{font:400 44px/1 var(--serif);letter-spacing:-.01em}
+form label{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:500}
+form input,form select{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-size:16px;text-transform:none;letter-spacing:0}
+.slot{border:1px dashed var(--line);background:none;border-radius:3px;color:var(--ink);font-weight:400}
+.slot.ok{box-shadow:none;border:1px solid var(--ink)}
+.m{background:var(--surf);border:1px solid var(--line);border-radius:16px 16px 16px 3px}
+.m.me{background:var(--acc);color:var(--ong);border-color:var(--acc);border-radius:16px 16px 3px 16px}
+.send input{background:none;border:1px solid var(--line);color:var(--ink)}
+.toast{background:var(--ink);color:var(--bg)}
+.li{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:14px 0;margin:0}
+.li .ph{border-radius:3px}
+.lgc h1{font:400 48px/1 var(--serif);letter-spacing:-.01em}
+.lgc input{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:20px;letter-spacing:.04em}
+.ball.big{box-shadow:0 0 0 1px var(--ink)}
+.empty{font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="ball"></span>Dimple Heads</div>
+</header>
+<main>
+<section id="browse">
+  <div class="band">
+    <h1>Golf clubs worth owning.</h1>
+    <p>Quality-checked clubs from golfers near you. Every listing needs a full photo set, and popular brands get a price check.</p>
+    <div class="ctl">
+      <label>Within <input type="range" id="rad" min="2" max="50" value="25" aria-label="Distance in miles"><b id="radv">25 mi</b> of San Diego</label>
+      <label><input type="checkbox" id="vo"> Verified only</label>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section id="sell" hidden>
+  <form id="f">
+    <h2>Sell a club</h2>
+    <div class="two"><label>Brand<input id="brand" required placeholder="TaylorMade"></label><label>Model<input id="model" required placeholder="Stealth 2"></label></div>
+    <div class="two"><label>Type<select id="type"></select></label><label>Condition<select id="cond"><option>Excellent</option><option selected>Good</option><option>Fair</option></select></label></div>
+    <label>Price ($)<input id="price" type="number" min="1" required></label>
+    <div><b>Photos</b> <span class="meta">(all 6 required)</span><div class="slots" id="slots" style="margin-top:8px"></div></div>
+    <div class="note" id="fnote">Add all 6 photos to post.</div>
+    <button class="btn" id="post" disabled>Post listing</button>
+  </form>
+</section>
+<section id="saved" hidden><div class="band"><h1>Saved</h1></div><div class="grid" id="sg"></div></section>
+<section id="inbox" hidden><div class="band"><h1>Messages</h1></div><div id="il" style="padding:16px 20px;max-width:620px"></div></section>
+<section id="me" hidden></section>
+</main>
+<nav id="tabs" aria-label="Main"><button data-v="browse"><i>⛳</i>Browse</button><button data-v="saved"><i>♡</i>Saved</button><button data-v="sell"><i>＋</i>Sell</button><button data-v="inbox"><i>✉</i>Messages</button><button data-v="me"><i>☺</i>Profile</button></nav>
+<div id="lg" class="lg" hidden></div>
+<div id="ov" class="ov" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+const TYPES=["Driver","Fairway","Irons","Wedge","Putter"];
+const REF={Driver:450,Fairway:280,Irons:800,Wedge:130,Putter:300};
+const POPULAR=["titleist","scotty cameron","taylormade","callaway","ping","cleveland","mizuno"];
+const SHOTS=["Face","Sole","Back","Shaft and grip","Serial or model mark","Full club"];
+const SEED=[
+{id:1,t:"TaylorMade Stealth 2 Driver 10.5°",type:"Driver",brand:"TaylorMade",price:289,mi:3,cond:"Good",ver:true,seller:"Mike R.",rate:4.9,n:31},
+{id:2,t:"Titleist T150 Irons 4–PW",type:"Irons",brand:"Titleist",price:749,mi:8,cond:"Excellent",ver:true,seller:"Dana K.",rate:5,n:12},
+{id:3,t:"Scotty Cameron Newport 2 Putter",type:"Putter",brand:"Scotty Cameron",price:109,mi:2,cond:"Good",ver:false,seller:"Alex T.",rate:4.2,n:3},
+{id:4,t:"Cleveland RTX 6 Wedge 56°",type:"Wedge",brand:"Cleveland",price:79,mi:12,cond:"Good",ver:true,seller:"Sam P.",rate:4.8,n:19},
+{id:5,t:"Callaway Paradym 3 Wood",type:"Fairway",brand:"Callaway",price:199,mi:20,cond:"Fair",ver:false,seller:"Jo L.",rate:4.5,n:7},
+{id:6,t:"Ping G430 Irons 5–PW",type:"Irons",brand:"Ping",price:499,mi:35,cond:"Excellent",ver:true,seller:"Chris W.",rate:4.9,n:24}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mine=[],type="All",photos={};
+try{mine=JSON.parse(localStorage.getItem("dh-mine")||"[]")}catch(e){}
+const all=()=>[...mine,...SEED];
+const flagged=l=>POPULAR.includes(l.brand.toLowerCase())&&l.price<REF[l.type]*.4;
+function art(l){
+const g=l.id,T=l.type;
+const gr=(n,x1,x2,y0,dy,c,o)=>Array.from({length:n},(_,i)=>`<path d="M${x1} ${y0+i*dy}H${x2}" stroke="${c||"#000"}" stroke-opacity="${o||.2}" stroke-width="3"/>`).join("");
+const sh=t=>`<rect x="850" y="${t+250}" width="62" height="900" fill="url(#sf${g})"/><path d="M842 ${t-20}H922V${t+300}H842Z" fill="url(#hv${g})"/><rect x="858" y="${t+110}" width="46" height="150" rx="6" fill="#fff" opacity=".4"/><rect x="843" y="${t+270}" width="78" height="84" rx="5" fill="#0b0b0d"/><rect x="843" y="${t+270}" width="78" height="12" fill="#6b6e73" opacity=".6"/>`;
+const iron=w=>`<path d="M292 255C300 190 360 100 440 88C520 85 640 140 760 215C840 265 890 320 912 345L905 385L840 408C760 422 600 450 470 468C400 478 330 470 300 432C285 400 288 300 292 255Z" fill="url(#mv${g})"/>
+<path d="M330 240C360 170 400 118 450 100C380 130 345 185 330 240Z" fill="#fff" opacity=".7"/>
+<path d="M452 94C520 92 640 145 755 220L690 238C610 180 520 125 452 94Z" fill="#fff" opacity=".55"/>
+<path d="M520 112L584 132" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+<path d="M350 228C450 160 570 170 700 248L835 335L780 352C650 292 520 255 352 262Z" fill="url(#bd${g})"/>
+<path d="M306 266L418 254L616 358L540 374L402 428C342 422 312 396 308 360Z" fill="url(#dk${g})"/>
+<path d="M306 266L418 254L616 358L540 374L402 428C342 422 312 396 308 360Z" fill="url(#dt${g})"/>
+<path d="M424 252C540 238 720 252 842 344L842 374C780 360 670 372 616 358Z" fill="url(#bd${g})" opacity=".9"/>
+<path d="M330 440C430 446 610 420 842 392L840 412C700 440 540 462 470 468C400 478 340 470 330 440Z" fill="#e7e9ec" opacity=".85"/>
+<path d="M300 432C330 472 420 480 560 458" fill="none" stroke="#7c828a" stroke-width="3" opacity=".6"/>`;
+const wood=k=>`<g transform="translate(${892*(1-k)} ${330*(1-k)}) scale(${k})"><path d="M268 330C262 190 380 105 560 105C720 105 840 160 892 330L892 372C880 450 760 500 560 505C380 508 275 450 268 330Z" fill="url(#cb${g})"/><ellipse cx="560" cy="165" rx="240" ry="38" fill="#fff" opacity=".13"/><path d="M285 300C330 262 440 250 560 250C700 250 820 275 874 335C868 430 760 480 560 484C390 487 292 430 285 300Z" fill="url(#rd${g})"/>${gr(15,320,830,276,13)}<path d="M300 280C380 252 520 240 640 252" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><path d="M292 420C390 506 740 506 872 396" fill="none" stroke="url(#mv${g})" stroke-width="10"/></g>`;
+const H={
+Irons:sh(345)+iron(),
+Wedge:sh(345)+`<g transform="translate(73 0) scale(.92 1)">`+iron()+`</g>`,
+Driver:sh(330)+wood(1),
+Fairway:sh(330)+wood(.78),
+Putter:sh(205)+`<rect x="300" y="150" width="610" height="190" rx="30" fill="url(#mv${g})"/><rect x="316" y="162" width="578" height="56" rx="16" fill="#1b1d21"/><rect x="578" y="166" width="46" height="48" fill="#f4f4f4"/>${gr(9,318,892,238,10,"#2a2d32",.3)}<path d="M312 332H898" stroke="#6c727a" stroke-width="6" opacity=".6"/><path d="M320 156H890" stroke="#fff" stroke-width="5" opacity=".8"/>`
+}[T];
+return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" role="img" aria-label="${esc(T)}"><defs>
+<linearGradient id="b${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#F0F1F3"/></linearGradient>
+<linearGradient id="sf${g}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7d838b"/><stop offset=".3" stop-color="#f7f8fa"/><stop offset=".65" stop-color="#bfc4ca"/><stop offset="1" stop-color="#2f3338"/></linearGradient>
+<linearGradient id="hv${g}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#bfc4ca"/><stop offset=".3" stop-color="#fbfbfc"/><stop offset=".65" stop-color="#d4d8dc"/><stop offset="1" stop-color="#6f757d"/></linearGradient>
+<linearGradient id="mv${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fdfdfe"/><stop offset=".28" stop-color="#d3d7dc"/><stop offset=".6" stop-color="#9aa0a8"/><stop offset=".82" stop-color="#e3e6e9"/><stop offset="1" stop-color="#aab0b7"/></linearGradient>
+<linearGradient id="bd${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9ebee"/><stop offset=".5" stop-color="#a9aeb5"/><stop offset="1" stop-color="#d7dadf"/></linearGradient>
+<linearGradient id="dk${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a3d43"/><stop offset=".5" stop-color="#17181b"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient>
+<linearGradient id="cb${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#44474e"/><stop offset=".5" stop-color="#17181b"/><stop offset="1" stop-color="#050506"/></linearGradient>
+<linearGradient id="rd${g}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8483a"/><stop offset=".55" stop-color="#b3261c"/><stop offset="1" stop-color="#7c1610"/></linearGradient>
+<pattern id="dt${g}" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="2" fill="#fff" opacity=".16"/></pattern></defs>
+<rect width="160" height="120" fill="url(#b${g})"/>
+<g transform="translate(-17 -4) scale(.16)">${H}</g></svg>`}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+$("#chips").innerHTML=["All",...TYPES].map(t=>`<button class="chip" aria-pressed="${t==="All"}" data-t="${t}">${t==="Irons"?"Iron sets":t==="Driver"?"Drivers":t==="Putter"?"Putters":t==="Wedge"?"Wedges":t==="Fairway"?"Fairway woods":t}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;type=b.dataset.t;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+$("#rad").oninput=()=>{$("#radv").textContent=$("#rad").value+" mi";render()};$("#vo").onchange=render;
+$("#type").innerHTML=TYPES.map(t=>`<option>${t}</option>`).join("");
+const cardH=l=>`<button class="card" data-id="${l.id}"><div class="ph">${l.img?`<img src="${l.img}" alt="">`:art(l)}<span class="heart" data-h="${l.id}" role="button" aria-label="Save">${saved.has(l.id)?"♥":"♡"}</span></div><div class="cb"><span class="br">${esc(l.brand)}</span><span class="tt">${esc(l.t)}</span><span class="price">$${l.price}</span><span class="meta">${l.cond} · ${l.mi?l.mi+" mi away":"Your listing"}</span><div class="row">${l.ver?'<span class="tag v">✓ Verified</span>':""}${flagged(l)?'<span class="tag w">Price check</span>':""}</div></div></button>`;
+function render(){
+  const r=+$("#rad").value,vo=$("#vo").checked;
+  const ls=all().filter(l=>l.mi<=r&&(type==="All"||l.type===type)&&(!vo||l.ver)).sort((a,b)=>a.mi-b.mi);
+  $("#grid").innerHTML=ls.length?ls.map(cardH).join(""):`<div class="empty">No clubs in this range yet. Widen the distance or post the first one.</div>`;
+}
+function open_(h){const o=$("#ov");o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;o.hidden=false;o.querySelector(".x").onclick=close_;return o}
+function close_(){$("#ov").hidden=true}
+$("#ov").onclick=e=>{if(e.target.id==="ov")close_()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close_()});
+function detail(id){
+  const l=all().find(x=>x.id===id);
+  const o=open_(`<button class="x">Close</button><div class="ph" style="border-radius:12px;clear:both">${l.img?`<img src="${l.img}" alt="">`:art(l)}</div><h2>${esc(l.t)}</h2><div class="price">$${l.price}</div><div class="meta">${l.cond} · ${l.mi?l.mi+" mi away":"Your listing"}</div>
+  <div class="row">${l.ver?'<span class="tag v">✓ Verified by pro shop</span>':'<span class="tag">Not yet verified</span>'}<span class="tag">Phone verified</span><span class="tag">ID verified</span></div>
+  <p><b>${esc(l.seller||"You")}</b> · ${l.rate?`★ ${l.rate} (${l.n} sales)`:"New seller"}</p>
+  ${flagged(l)?`<div class="note r"><b>Price check:</b> this is well below typical prices for ${esc(l.brand)}. Low prices on popular brands can mean a fake. Ask for the serial number and inspect in person.</div>`:""}
+  <div class="note">Meet in a public place. Pay only when you have the club in hand.</div>
+  <div class="acts"><button class="btn" id="off">Make an offer</button><button class="btn o" id="msg">Message</button><button class="btn o" id="rep">Report</button></div>`);
+  o.querySelector("#msg").onclick=()=>chat(l);o.querySelector("#off").onclick=()=>offer(l);
+  o.querySelector("#rep").onclick=()=>{close_();toast("Reported. Our team will review this listing.")};
+}
+function chat(l,pre){
+  const th=()=>(chats[l.id]=chats[l.id]||[{me:false,t:"Hi! Yes, it’s still available."}]);
+  const o=open_(`<button class="x">Close</button><h2>${esc(l.seller||"Seller")}</h2><div class="meta">About: ${esc(l.t)}</div><div class="note r">Never pay by gift card, wire, or outside Dimple Heads. Never share codes you receive by text.</div><div class="msgs" id="ms"></div><div class="send"><input id="mi" placeholder="Write a message" aria-label="Message"><button class="btn" id="sd">Send</button></div>`);
+  const ms=o.querySelector("#ms");
+  const draw=()=>{if(!document.contains(ms))return;ms.innerHTML=th().map(m=>m.w?`<div class="note r">${m.t}</div>`:`<div class="m${m.me?" me":""}">${esc(m.t)}</div>`).join("");ms.scrollTop=ms.scrollHeight};
+  const add=v=>{th().push({me:true,t:v});if(SCAM.test(v))th().push({w:1,t:"Scam warning: moving payment or chat off Dimple Heads is a common scam. Pay in person after you inspect the club."});sv("dh-chat",chats);draw();
+    if(/^Offer:/.test(v))setTimeout(()=>{th().push({me:false,t:"Thanks for the offer! Can we meet at a public spot this weekend?"});sv("dh-chat",chats);draw()},1200)};
+  const go=()=>{const i=o.querySelector("#mi"),v=i.value.trim();if(!v)return;i.value="";add(v)};
+  o.querySelector("#sd").onclick=go;o.querySelector("#mi").onkeydown=e=>{if(e.key==="Enter")go()};
+  draw();if(pre)add(pre);
+}
+function offer(l){const o=open_(`<button class="x">Close</button><h2>Make an offer</h2><div class="meta">Asking $${l.price}</div><form style="padding:0;margin-top:12px"><label>Your offer ($)<input id="ov2" type="number" min="1" value="${Math.round(l.price*.9)}"></label><button class="btn">Send offer</button></form>`);o.querySelector("form").onsubmit=e=>{e.preventDefault();const v=+o.querySelector("#ov2").value;if(v>0)chat(l,"Offer: $"+v)}}
+function slots(){
+  $("#slots").innerHTML=SHOTS.map((s,i)=>`<label class="slot ${photos[i]?"ok":""}">${photos[i]?`<img src="${photos[i]}" alt="${s}">`:s}<input type="file" accept="image/*" data-i="${i}" hidden></label>`).join("");
+  const n=Object.keys(photos).length;$("#post").disabled=n<6;
+  $("#fnote").innerHTML=n<6?`Add all 6 photos to post. ${6-n} to go.`:"All photos added.";
+}
+$("#slots").onchange=e=>{const f=e.target.files[0];if(!f)return;photos[e.target.dataset.i]=URL.createObjectURL(f);slots()};
+$("#f").onsubmit=e=>{
+  e.preventDefault();
+  if(mine.length>=2&&!(user&&user.id)){toast("New sellers can have 2 listings. Verify your ID in Profile to post more.");return}
+  const l={id:Date.now(),t:`${$("#brand").value.trim()} ${$("#model").value.trim()}`,type:$("#type").value,brand:$("#brand").value.trim(),price:+$("#price").value,mi:0,cond:$("#cond").value,ver:false,seller:null,rate:0,n:0,img:photos[5]};
+  mine.unshift({...l,img:undefined});
+  try{localStorage.setItem("dh-mine",JSON.stringify(mine))}catch(e){}
+  mine[0].img=l.img;
+  photos={};$("#f").reset();slots();tab("browse");render();
+  toast(flagged(l)?"Posted. Your price is low for this brand, so buyers will see a price check.":"Listing posted.");
+};
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SCAM=/zelle|venmo|cash\s?app|gift card|wire|western union|text me|whatsapp/i;
+let saved=new Set(ld("dh-saved",[])),chats=ld("dh-chat",{}),user=ld("dh-user",null);
+const VIEWS=["browse","saved","sell","inbox","me"];
+function tab(v){VIEWS.forEach(x=>$("#"+x).hidden=x!==v);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v?"page":"false"));if(v==="saved")renderSaved();if(v==="inbox")renderInbox();if(v==="me")renderMe();scrollTo(0,0)}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.v)};
+const gc=e=>{const h=e.target.closest("[data-h]");if(h){const id=+h.dataset.h;saved.has(id)?saved.delete(id):saved.add(id);sv("dh-saved",[...saved]);render();renderSaved();return}const c=e.target.closest(".card");if(c)detail(+c.dataset.id)};
+$("#grid").onclick=gc;$("#sg").onclick=gc;
+function renderSaved(){const ls=all().filter(l=>saved.has(l.id));$("#sg").innerHTML=ls.length?ls.map(cardH).join(""):'<div class="empty">Tap the heart on a club to save it here.</div>'}
+function renderInbox(){const ids=Object.keys(chats).map(Number);$("#il").innerHTML=ids.length?ids.map(id=>{const l=all().find(x=>x.id===id);if(!l)return"";const m=chats[id].filter(x=>!x.w).slice(-1)[0];return`<button class="li" data-c="${id}"><div class="ph">${l.img?`<img src="${l.img}" alt="">`:art(l)}</div><div><b>${esc(l.seller||"Seller")}</b><span class="meta">${esc(l.t)}</span><span class="meta">${esc(m?m.t:"")}</span></div></button>`}).join(""):'<div class="empty">No messages yet. Open a club and tap Message or Make an offer.</div>'}
+$("#il").onclick=e=>{const b=e.target.closest("[data-c]");if(b)chat(all().find(x=>x.id===+b.dataset.c))};
+function renderMe(){if(!user)return;$("#me").innerHTML=`<div class="band"><h1>Profile</h1></div><div style="padding:16px 20px;display:grid;gap:12px;max-width:560px"><div class="ctl"><label>Phone<b>${esc(user.phone)}</b></label><label>Phone verification<b style="color:var(--ok)">✓ Verified</b></label><label>ID verification<b>${user.id?'<span style="color:var(--ok)">✓ Verified</span>':'<button class="btn o" id="vid" style="padding:6px 14px;font-size:15px">Verify ID</button>'}</b></label><label>Your listings<b>${mine.length}</b></label></div><p class="meta">${user.id?"ID verified: you can post unlimited listings.":"New sellers can post 2 listings. Verify your ID to post more."}</p><button class="btn o" id="so">Sign out</button></div>`;
+  const v=$("#vid");if(v)v.onclick=()=>{user.id=true;sv("dh-user",user);renderMe();toast("ID verified (demo)")};$("#so").onclick=()=>{user=null;sv("dh-user",null);login()}}
+function login(){const el=$("#lg");if(user){el.hidden=true;return}
+  el.hidden=false;el.innerHTML=`<div class="lgc"><span class="ball big"></span><h1>Dimple Heads</h1><p>Quality-checked clubs from golfers near you.</p><input id="ph" type="tel" placeholder="Phone number" aria-label="Phone number"><button class="btn" id="sc">Continue</button></div>`;
+  $("#sc").onclick=()=>{const p=$("#ph").value.trim();if(p.replace(/\D/g,"").length<10){toast("Enter a 10-digit phone number");return}
+    el.querySelector(".lgc").innerHTML=`<h1>Enter your code</h1><p>Demo: use 1234. In the real app this arrives by text message.</p><input id="cd" inputmode="numeric" maxlength="4" placeholder="4-digit code" aria-label="Code"><button class="btn" id="vc">Verify</button>`;
+    $("#vc").onclick=()=>{if($("#cd").value!=="1234"){toast("Wrong code. Use 1234.");return}user={phone:p,id:false};sv("dh-user",user);login();renderMe()}}}
+slots();render();tab("browse");login();
+</script>
+</body>
+</html>
